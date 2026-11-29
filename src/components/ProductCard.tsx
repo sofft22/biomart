@@ -64,7 +64,11 @@ export const ProductCard = memo(function ProductCard({
   const displayImage = imgError ? FALLBACK_IMAGE : (images[0] || FALLBACK_IMAGE);
 
   return (
-    <article className="pc group flex flex-col cursor-pointer w-full" style={{ animationDelay: `${delay}s` }}>
+    <article
+      // 🔥 slightly wider: +12px total (6px each side), symmetric via -mx
+      className="pc group flex flex-col cursor-pointer w-[calc(100%+12px)] -mx-[6px]"
+      style={{ animationDelay: `${delay}s` }}
+    >
       
       {/* IMAGE CONTAINER */}
       <button onClick={onClick} className="pc-media relative aspect-[4/5] w-full overflow-hidden bg-black/5" aria-label={`View ${product.name}`}>
