@@ -12,7 +12,19 @@ interface Props {
 }
 
 const FALLBACK_IMAGE = "https://placehold.co/600x800/F5F5F5/1A1A1A?text=Image+Unavailable";
-const IMGBB_ERROR_IMAGE = "https://i.ibb.co/6P4X8z3/service-unavailable.png"; // Just in case they return a specific URL
+const IMGBB_ERROR_IMAGE = "https://i.ibb.co/6P4X8z3/service-unavailable.png";
+const MIN_DIMENSION = 50; // px — anything smaller is a placeholder
+
+// 🚨 imgbb serves its "service unavailable" banner with HTTP 200 for deleted/broken
+// images. That means <img onError> NEVER fires — so the fallback never shows.
+// We must detect these URLs before they render.
+const isKnownErrorImage = (url?: string | null): boolean => {
+  if (!url) return true;
+  const u = url.toLowerCase();
+  if (u === IMGBB_ERROR_IMAGE.toLowerCase()) return true;
+  if (u.includes('/service-unavailable')) return true;
+  return false;
+};
 
 export const ProductCard = memo(function ProductCard({
   product,
@@ -27,9 +39,11 @@ export const ProductCard = memo(function ProductCard({
   const [imgLoaded, setImgLoaded] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const [imgError, setImgError] = useState(false);
+  const [errorBannerSize, setErrorBannerSize] = useState<{ w: number; h: number } | null>(null);
 
+  // 🔥 Filter out known error URLs up-front so they never render at all
   const images = [product?.image_url, ...(product?.image_urls ?? [])].filter(
-    (u): u is string => !!u
+    (u): u is string => !!u && !isKnownErrorImage(u)
   );
 
   const hasSecondImage = images.length > 1;
@@ -48,24 +62,59 @@ export const ProductCard = memo(function ProductCard({
     setActiveIdx(Math.round(el.scrollLeft / el.clientWidth));
   };
 
-  // Preload the image in the background to make it snap into place instantly
+  // 🔍 Probe the known imgbb banner once so we can detect it by dimensions
   useEffect(() => {
-    if (!images[0]) return;
+    const probe = new Image();
+    probe.onload = () => setErrorBannerSize({ w: probe.naturalWidth, h: probe.naturalHeight });
+    probe.src = IMGBB_ERROR_IMAGE;
+  }, []);
+
+  // Preload the primary image
+  const firstImage = images[0];
+  useEffect(() => {
+    if (!firstImage) {
+      setImgLoaded(true);
+      return;
+    }
     const img = new Image();
-    img.src = images[0];
+    img.src = firstImage;
     img.onload = () => setImgLoaded(true);
     img.onerror = () => {
       setImgError(true);
-      setImgLoaded(true); // Stop the skeleton loader even if it fails
+      setImgLoaded(true);
     };
-  }, [images]);
+  }, [firstImage]);
+
+  // 🧪 Detect "valid-looking but actually broken" images
+  const looksBroken = (el: HTMLImageElement) => {
+    if (el.naturalWidth < MIN_DIMENSION || el.naturalHeight < MIN_DIMENSION) return true;
+    if (
+      errorBannerSize &&
+      el.naturalWidth === errorBannerSize.w &&
+      el.naturalHeight === errorBannerSize.h
+    ) {
+      return true; // same dimensions as the imgbb error banner
+    }
+    return false;
+  };
+
+  const handlePrimaryLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    if (looksBroken(e.currentTarget)) setImgError(true);
+    setImgLoaded(true);
+  };
+
+  const handleImgSwapIfBroken = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    if (looksBroken(e.currentTarget)) {
+      e.currentTarget.src = FALLBACK_IMAGE;
+      e.currentTarget.onerror = null;
+    }
+  };
 
   const delay = Math.min(index * 0.06, 0.6);
   const displayImage = imgError ? FALLBACK_IMAGE : (images[0] || FALLBACK_IMAGE);
 
   return (
     <article
-      // 🔥 slightly wider: +12px total (6px each side), symmetric via -mx
       className="pc group flex flex-col cursor-pointer w-[calc(100%+12px)] -mx-[6px]"
       style={{ animationDelay: `${delay}s` }}
     >
@@ -73,7 +122,6 @@ export const ProductCard = memo(function ProductCard({
       {/* IMAGE CONTAINER */}
       <button onClick={onClick} className="pc-media relative aspect-[4/5] w-full overflow-hidden bg-black/5" aria-label={`View ${product.name}`}>
         
-        {/* Skeleton Loader - Only shows if it's actually loading */}
         {!imgLoaded && <div className="absolute inset-0 animate-pulse bg-black/5 z-0" />}
 
         <div className="pc-desktop h-full w-full hidden md:block">
@@ -83,8 +131,8 @@ export const ProductCard = memo(function ProductCard({
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
             decoding="async"
-            onLoad={() => setImgLoaded(true)}
-            onError={() => setImgError(true)} // 🔥 Instantly swap to grey box on error
+            onLoad={handlePrimaryLoad}
+            onError={() => setImgError(true)}
             className={`pc-img object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-105 ${imgLoaded ? 'opacity-100' : 'opacity-0'} ${hasSecondImage ? 'has-second' : ''}`}
           />
           
@@ -94,6 +142,7 @@ export const ProductCard = memo(function ProductCard({
               alt={`${product.name} — alternate view`}
               loading="lazy"
               decoding="async"
+              onLoad={handleImgSwapIfBroken}
               onError={(e) => {
                 e.currentTarget.src = FALLBACK_IMAGE;
                 e.currentTarget.onerror = null;
@@ -113,8 +162,8 @@ export const ProductCard = memo(function ProductCard({
                     alt={i === 0 ? altText : `${product.name} — view ${i + 1}`}
                     loading={i === 0 && priority ? 'eager' : 'lazy'}
                     decoding="async"
+                    onLoad={handleImgSwapIfBroken}
                     onError={(e) => {
-                      // 🔥 Second line of defense for mobile
                       e.currentTarget.src = FALLBACK_IMAGE;
                       e.currentTarget.onerror = null;
                     }}
@@ -127,7 +176,6 @@ export const ProductCard = memo(function ProductCard({
             <div className="pc-no-image flex items-center justify-center h-full text-black/40 text-[11px] font-bold tracking-widest uppercase">No image</div>
           )}
           
-          {/* Mobile Pagination Lines */}
           {hasSecondImage && (
             <div 
               style={{
