@@ -12,7 +12,7 @@ interface Props {
 }
 
 const FALLBACK_IMAGE = "https://placehold.co/600x800/F5F5F5/1A1A1A?text=Image+Unavailable";
-const IMGBB_ERROR_IMAGE = "https://i.ibb.co/6P4X8z3/service-unavailable.png";
+const IMGBB_ERROR_IMAGE = "https://i.ibb.co/6P4X8z3/service-unavailable.png"; // Just in case they return a specific URL
 
 export const ProductCard = memo(function ProductCard({
   product,
@@ -56,7 +56,7 @@ export const ProductCard = memo(function ProductCard({
     img.onload = () => setImgLoaded(true);
     img.onerror = () => {
       setImgError(true);
-      setImgLoaded(true);
+      setImgLoaded(true); // Stop the skeleton loader even if it fails
     };
   }, [images]);
 
@@ -64,15 +64,19 @@ export const ProductCard = memo(function ProductCard({
   const displayImage = imgError ? FALLBACK_IMAGE : (images[0] || FALLBACK_IMAGE);
 
   return (
-    <article className="pc group flex flex-col cursor-pointer w-full" style={{ animationDelay: `${delay}s` }}>
+    <article
+      className="pc group flex flex-col cursor-pointer w-full min-w-[240px]"
+      style={{ animationDelay: `${delay}s` }}
+    >
       
-      {/* IMAGE CONTAINER — taller aspect ratio for a bigger presence */}
+      {/* IMAGE CONTAINER — chunky 4/5 ratio */}
       <button
         onClick={onClick}
-        className="pc-media relative aspect-[3/4] w-full overflow-hidden bg-black/5"
+        className="pc-media relative aspect-[4/5] w-full overflow-hidden bg-black/5"
         aria-label={`View ${product.name}`}
       >
         
+        {/* Skeleton Loader - Only shows if it's actually loading */}
         {!imgLoaded && <div className="absolute inset-0 animate-pulse bg-black/5 z-0" />}
 
         <div className="pc-desktop h-full w-full hidden md:block">
@@ -83,7 +87,7 @@ export const ProductCard = memo(function ProductCard({
             fetchPriority={priority ? 'high' : 'auto'}
             decoding="async"
             onLoad={() => setImgLoaded(true)}
-            onError={() => setImgError(true)}
+            onError={() => setImgError(true)} // 🔥 Instantly swap to grey box on error
             className={`pc-img object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-105 ${imgLoaded ? 'opacity-100' : 'opacity-0'} ${hasSecondImage ? 'has-second' : ''}`}
           />
           
@@ -113,6 +117,7 @@ export const ProductCard = memo(function ProductCard({
                     loading={i === 0 && priority ? 'eager' : 'lazy'}
                     decoding="async"
                     onError={(e) => {
+                      // 🔥 Second line of defense for mobile
                       e.currentTarget.src = FALLBACK_IMAGE;
                       e.currentTarget.onerror = null;
                     }}
@@ -125,7 +130,7 @@ export const ProductCard = memo(function ProductCard({
             <div className="pc-no-image flex items-center justify-center h-full text-black/40 text-[12px] font-bold tracking-widest uppercase">No image</div>
           )}
           
-          {/* Mobile Pagination Lines — slightly thicker */}
+          {/* Mobile Pagination Lines */}
           {hasSecondImage && (
             <div 
               style={{
@@ -174,10 +179,10 @@ export const ProductCard = memo(function ProductCard({
         )}
       </button>
 
-      {/* META DATA — larger type + more spacing */}
+      {/* META DATA — bigger type + more spacing */}
       <button onClick={onClick} className="pc-meta mt-5 flex flex-col gap-1.5 text-left w-full">
         <p 
-          className="pc-name text-[15px] md:text-[17px] truncate leading-[1.3]"
+          className="pc-name text-[16px] md:text-[18px] truncate leading-[1.3]"
           style={{ fontFamily: 'var(--serif)', color: '#1A1A1A', fontWeight: 400 }}
         >
           {product.name}
@@ -185,7 +190,7 @@ export const ProductCard = memo(function ProductCard({
         
         <div className="pc-price-row flex items-baseline gap-1.5 mt-0">
           <span 
-            className="pc-price text-[13px] md:text-[14px] font-medium tracking-tight text-black/50"
+            className="pc-price text-[13px] md:text-[15px] font-medium tracking-tight text-black/50"
             style={{ fontFamily: 'var(--font)' }}
           >
             {naira(product.price)}
@@ -193,7 +198,7 @@ export const ProductCard = memo(function ProductCard({
           
           {hasDiscount && (
             <span 
-              className="pc-price-old text-[12px] md:text-[13px] font-medium opacity-40 line-through"
+              className="pc-price-old text-[12px] md:text-[14px] font-medium opacity-40 line-through"
               style={{ fontFamily: 'var(--font)' }}
             >
               {naira(product.compare_at_price!)}
