@@ -179,7 +179,7 @@ export const ProductCard = memo(function ProductCard({
       {/* META DATA */}
       <button onClick={onClick} className="pc-meta mt-4 flex flex-col gap-1 text-left w-full">
         <p 
-          className="pc-name text-[14px] md:text-[15px] truncate leading-[1.3]"
+          className="pc-name text-[15px] md:text-[16px] truncate leading-[1.3]"
           style={{ fontFamily: 'var(--serif)', color: '#1A1A1A', fontWeight: 400 }}
         >
           {product.name}
