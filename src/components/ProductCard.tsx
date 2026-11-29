@@ -65,11 +65,11 @@ export const ProductCard = memo(function ProductCard({
 
   return (
     <article
-      className="pc group flex flex-col cursor-pointer w-full min-w-[240px]"
+      className="pc group flex flex-col cursor-pointer w-full max-w-[360px] mx-auto"
       style={{ animationDelay: `${delay}s` }}
     >
       
-      {/* IMAGE CONTAINER — chunky 4/5 ratio */}
+      {/* IMAGE CONTAINER — balanced 4/5 ratio */}
       <button
         onClick={onClick}
         className="pc-media relative aspect-[4/5] w-full overflow-hidden bg-black/5"
