@@ -64,17 +64,10 @@ export const ProductCard = memo(function ProductCard({
   const displayImage = imgError ? FALLBACK_IMAGE : (images[0] || FALLBACK_IMAGE);
 
   return (
-    <article
-      className="pc group flex flex-col cursor-pointer w-full max-w-[360px] mx-auto"
-      style={{ animationDelay: `${delay}s` }}
-    >
+    <article className="pc group flex flex-col cursor-pointer w-full" style={{ animationDelay: `${delay}s` }}>
       
-      {/* IMAGE CONTAINER — balanced 4/5 ratio */}
-      <button
-        onClick={onClick}
-        className="pc-media relative aspect-[4/5] w-full overflow-hidden bg-black/5"
-        aria-label={`View ${product.name}`}
-      >
+      {/* IMAGE CONTAINER */}
+      <button onClick={onClick} className="pc-media relative aspect-[4/5] w-full overflow-hidden bg-black/5" aria-label={`View ${product.name}`}>
         
         {/* Skeleton Loader - Only shows if it's actually loading */}
         {!imgLoaded && <div className="absolute inset-0 animate-pulse bg-black/5 z-0" />}
@@ -127,7 +120,7 @@ export const ProductCard = memo(function ProductCard({
               ))}
             </div>
           ) : (
-            <div className="pc-no-image flex items-center justify-center h-full text-black/40 text-[12px] font-bold tracking-widest uppercase">No image</div>
+            <div className="pc-no-image flex items-center justify-center h-full text-black/40 text-[11px] font-bold tracking-widest uppercase">No image</div>
           )}
           
           {/* Mobile Pagination Lines */}
@@ -143,7 +136,7 @@ export const ProductCard = memo(function ProductCard({
                 <span 
                   key={i} 
                   style={{
-                    height: 3, width: i === activeIdx ? 14 : 7,
+                    height: 2, width: i === activeIdx ? 12 : 6,
                     background: i === activeIdx ? "#1A1A1A" : "rgba(26,26,26,0.3)",
                     transition: "all 0.3s ease",
                   }}
@@ -155,13 +148,13 @@ export const ProductCard = memo(function ProductCard({
 
         {inStock && showNew && (
           <div className="absolute left-3 top-3 z-10">
-            <span className="bg-white px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] shadow-sm">New</span>
+            <span className="bg-white px-3 py-1 text-[9px] font-bold uppercase tracking-[0.15em] shadow-sm">New</span>
           </div>
         )}
 
         {!inStock && (
           <div className="absolute inset-0 flex items-center justify-center bg-white/60 backdrop-blur-sm z-10">
-            <span className="bg-black text-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em]">
+            <span className="bg-black text-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em]">
               Sold Out
             </span>
           </div>
@@ -171,7 +164,7 @@ export const ProductCard = memo(function ProductCard({
           <div className="pc-hover-cta absolute bottom-4 left-0 right-0 hidden md:flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             <button 
               onClick={handleQuickAction} 
-              className="bg-black text-white px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.15em] shadow-xl transition-all duration-300 hover:bg-white hover:text-black rounded-sm"
+              className="bg-black text-white px-6 py-3 text-[11px] font-bold uppercase tracking-[0.15em] shadow-xl transition-all duration-300 hover:bg-white hover:text-black rounded-sm"
             >
               Add to bag
             </button>
@@ -179,18 +172,18 @@ export const ProductCard = memo(function ProductCard({
         )}
       </button>
 
-      {/* META DATA — bigger type + more spacing */}
-      <button onClick={onClick} className="pc-meta mt-5 flex flex-col gap-1.5 text-left w-full">
+      {/* META DATA */}
+      <button onClick={onClick} className="pc-meta mt-4 flex flex-col gap-1 text-left w-full">
         <p 
-          className="pc-name text-[16px] md:text-[18px] truncate leading-[1.3]"
+          className="pc-name text-[14px] md:text-[15px] truncate leading-[1.3]"
           style={{ fontFamily: 'var(--serif)', color: '#1A1A1A', fontWeight: 400 }}
         >
           {product.name}
         </p>
         
-        <div className="pc-price-row flex items-baseline gap-1.5 mt-0">
+        <div className="pc-price-row flex items-baseline gap-1 mt-0">
           <span 
-            className="pc-price text-[13px] md:text-[15px] font-medium tracking-tight text-black/50"
+            className="pc-price text-[12px] font-medium tracking-tight text-black/50"
             style={{ fontFamily: 'var(--font)' }}
           >
             {naira(product.price)}
@@ -198,7 +191,7 @@ export const ProductCard = memo(function ProductCard({
           
           {hasDiscount && (
             <span 
-              className="pc-price-old text-[12px] md:text-[14px] font-medium opacity-40 line-through"
+              className="pc-price-old text-[11px] font-medium opacity-40 line-through"
               style={{ fontFamily: 'var(--font)' }}
             >
               {naira(product.compare_at_price!)}
