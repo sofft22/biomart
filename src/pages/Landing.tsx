@@ -360,7 +360,6 @@ export default function Landing() {
         <ul>
           <li>5 products</li>
           <li>1 photo per product</li>
-          <li className="no">No variants</li>
         </ul>
         <Link to={SIGNUP_URL} className="btn line">Start free</Link>
       </div>
@@ -369,13 +368,12 @@ export default function Landing() {
         <h3>Starter</h3>
         <p className="desc">For the casual seller.</p>
         <div className="p">
-          <span>{billing === "m" ? "₦3,000" : "₦8,280"}</span>
+          <span>{billing === "m" ? "₦2,000" : "₦5,520"}</span>
           <span className="per">{billing === "m" ? "/month" : "/quarter"}</span>
         </div>
         <ul>
           <li>15 products</li>
           <li>3 photos per product</li>
-          <li className="no">No variants</li>
         </ul>
         <Link to={SIGNUP_URL} className="btn line">Get Starter</Link>
       </div>
@@ -385,13 +383,13 @@ export default function Landing() {
         <h3>Pro</h3>
         <p className="desc">For serious brands.</p>
         <div className="p">
-          <span>{billing === "m" ? "₦6,500" : "₦17,940"}</span>
+          <span>{billing === "m" ? "₦5,000" : "₦13,800"}</span>
           <span className="per">{billing === "m" ? "/month" : "/quarter"}</span>
         </div>
         <ul>
-          <li>100 products</li> {/* 🟢 Changed from Unlimited */}
+          <li>100 products</li>
           <li>10 photos per product</li>
-          <li>Product variants</li>
+          <li>Sizes &amp; colors</li>
         </ul>
         <Link to={SIGNUP_URL} className="btn">Get Pro</Link>
       </div>
@@ -446,7 +444,7 @@ export default function Landing() {
               </details>
               <details>
                 <summary>What is the difference between Starter and Pro?</summary>
-                <p>Starter is for casual sellers with up to 15 products. Pro is for serious brands: you get unlimited products, 10 photos per product, and you can add Variants (like Sizes and Colors). Pro also removes all Biomart ads from your storefront.</p>
+                <p>Starter is for casual sellers with up to 15 products. Pro is for serious brands: you get up to 100 products, 10 photos per product, and you can add Sizes and Colors to each product. Pro also removes all Biomart ads from your storefront.</p>
               </details>
               <details>
                 <summary>What is the Custom E-commerce plan?</summary>
@@ -469,14 +467,12 @@ export default function Landing() {
         </section>
       </main>
 
-      {/* 🟢 CORRECTED FOOTER (4 Columns) */}
-           {/* 🟢 FOOTER */}
+      {/* 🟢 FOOTER */}
       <footer style={{ backgroundColor: "#1A1A1A", color: "#fff", paddingTop: 64, paddingBottom: 32 }}>
         <div className="wrap" style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
           
-          <div style={{ 
+          <div className="footer-grid" style={{ 
             display: "grid", 
-            // 🟢 1 column on mobile, 4 columns on desktop
             gridTemplateColumns: "repeat(1, 1fr)", 
             gap: 40, 
             paddingBottom: 48, 
@@ -529,42 +525,4 @@ export default function Landing() {
                 <h4 style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 20 }}>Product</h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
                   <li><a href="#how" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>How it works</a></li>
-                  <li><a href="#pricing" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Pricing</a></li>
-                  <li><a href="#faq" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Questions</a></li>
-                </ul>
-              </div>
-
-              {/* Socials */}
-              <div>
-                <h4 style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 20 }}>Socials</h4>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
-                  <li><a href={wa("Hi Biomart")} target="_blank" rel="noopener noreferrer" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>WhatsApp</a></li>
-                  <li><a href={wa("Hi Biomart")} target="_blank" rel="noopener noreferrer" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Instagram</a></li>
-                  <li><a href={wa("Hi Biomart")} target="_blank" rel="noopener noreferrer" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>TikTok</a></li>
-                </ul>
-              </div>
-
-              {/* Legal (Moves to the left on mobile) */}
-              <div>
-                <h4 style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 20 }}>Legal</h4>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
-                  <li><Link to="/legal/privacy" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Privacy</Link></li>
-                  <li><Link to="/legal/terms" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Terms</Link></li>
-                  <li><Link to="/legal/refunds" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Refunds</Link></li>
-                </ul>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Bottom Bar */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 12, paddingTop: 32, fontSize: 13, color: "rgba(255,255,255,0.4)" }}>
-            <span>© 2026 Biomart. All rights reserved.</span>
-            <span>Built for sellers who move fast.</span>
-          </div>
-
-        </div>
-      </footer>
-    </>
-  );
-}
+                 
