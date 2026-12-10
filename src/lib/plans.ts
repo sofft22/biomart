@@ -14,18 +14,18 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimit> = {
   pro:     { visible: 100, products: 100, photos: 10, variants: true  }, // 🟢 Changed to 100
 };
 
-// 🟢 MONTHLY PRICES (Updated to 3000 and 6500)
+// 🟢 MONTHLY PRICES (Updated to 2000 and 5000)
 export const PLAN_PRICES_MONTHLY: Record<PlanId, number> = {
   free: 0,
-  starter: 3000,
-  pro: 6500,
+  starter: 2000,
+  pro: 5000,
 };
 
-// 🟢 QUARTERLY PRICES (3 Months) (Updated with 8% off)
+// 🟢 QUARTERLY PRICES (3 Months) (8% off)
 export const PLAN_PRICES_QUARTERLY: Record<PlanId, number> = {
   free: 0,
-  starter: 8280,  // 3000 * 3 = 9000 - 8% off
-  pro: 17940,     // 6500 * 3 = 19500 - 8% off
+  starter: 5520,  // 2000 * 3 = 6000 - 8% off
+  pro: 13800,     // 5000 * 3 = 15000 - 8% off
 };
 
 export const PLAN_DAYS = 30;
