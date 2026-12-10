@@ -525,4 +525,42 @@ export default function Landing() {
                 <h4 style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 20 }}>Product</h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
                   <li><a href="#how" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>How it works</a></li>
-                 
+                  <li><a href="#pricing" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Pricing</a></li>
+                  <li><a href="#faq" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Questions</a></li>
+                </ul>
+              </div>
+
+              {/* Socials */}
+              <div>
+                <h4 style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 20 }}>Socials</h4>
+                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+                  <li><a href={wa("Hi Biomart")} target="_blank" rel="noopener noreferrer" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>WhatsApp</a></li>
+                  <li><a href={wa("Hi Biomart")} target="_blank" rel="noopener noreferrer" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Instagram</a></li>
+                  <li><a href={wa("Hi Biomart")} target="_blank" rel="noopener noreferrer" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>TikTok</a></li>
+                </ul>
+              </div>
+
+              {/* Legal (Moves to the left on mobile) */}
+              <div>
+                <h4 style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 20 }}>Legal</h4>
+                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+                  <li><Link to="/legal/privacy" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Privacy</Link></li>
+                  <li><Link to="/legal/terms" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Terms</Link></li>
+                  <li><Link to="/legal/refunds" style={{ color: "#fff", textDecoration: "none", fontSize: 14 }}>Refunds</Link></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Bottom Bar */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 12, paddingTop: 32, fontSize: 13, color: "rgba(255,255,255,0.4)" }}>
+            <span>© 2026 Biomart. All rights reserved.</span>
+            <span>Built for sellers who move fast.</span>
+          </div>
+
+        </div>
+      </footer>
+    </>
+  );
+}
